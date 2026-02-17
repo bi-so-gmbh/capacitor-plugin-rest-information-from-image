@@ -1,6 +1,6 @@
 {
   "name": "rest-information-test-app",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Test app for Rest information plugin",
   "main": "index.js",
   "keywords": [
