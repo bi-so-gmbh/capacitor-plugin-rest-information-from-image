@@ -17,9 +17,9 @@
  * under the License.
  */
 
-import { Capacitor } from '@capacitor/core';
-import { RestInformation } from '@biso_gmbh/capacitor-plugin-rest-information-from-image';
-import data from '../data.json';
+import { Capacitor } from '@capacitor/core'
+import { RestInformation } from '@biso_gmbh/capacitor-plugin-rest-information-from-image'
+import data from '../data.json'
 
 const options = {
   beepOnSuccess: false,
@@ -41,39 +41,39 @@ const options = {
   imageHeight: 720,
   imageCompression: 0.75,
   saveImage: false,
-  imageName: "debug",
-  androidImageLocation: "Download/rest-information-test-app"
-};
+  imageName: 'debug',
+  androidImageLocation: 'Download/rest-information-test-app'
+}
 
-init();
+init()
 
 function onSuccess(result) {
-  const node = document.createElement('div');
-  node.className = 'log_item';
-  node.textContent = `${JSON.stringify(result, undefined, 2)}`;
-  document.getElementById('output').prepend(node);
+  const node = document.createElement('div')
+  node.className = 'log_item'
+  node.textContent = `${JSON.stringify(result, undefined, 2)}`
+  document.getElementById('output').prepend(node)
 }
 
 function onFail(result) {
-  const node = document.createElement('div');
-  node.className = 'log_item';
-  if ("data" in result) {
-    node.textContent = `${JSON.stringify(result.data, undefined, 2)}`;
+  const node = document.createElement('div')
+  node.className = 'log_item'
+  if ('data' in result) {
+    node.textContent = `${JSON.stringify(result.data, undefined, 2)}`
   } else {
-    node.textContent = `${result}`;
+    node.textContent = `${result}`
   }
-  document.getElementById('output').prepend(node);
+  document.getElementById('output').prepend(node)
 }
 
 async function scan() {
-  console.log('scan button clicked');
+  console.log('scan button clicked')
   for (const key in options) {
-    const element = document.getElementById(key);
+    const element = document.getElementById(key)
     if (element) {
       if (element.tagName === 'INPUT' && element.type === 'checkbox') {
-        options[key] = element.checked;
+        options[key] = element.checked
       } else {
-        options[key] = element.value;
+        options[key] = element.value
       }
     }
   }
@@ -81,43 +81,43 @@ async function scan() {
   try {
     let result = await RestInformation.scan({
       request: data,
-      settings: options,
-    });
-    onSuccess(result);
+      settings: options
+    })
+    onSuccess(result)
   } catch (error) {
-    onFail(error);
+    onFail(error)
   }
 }
 
 function clearLog() {
-  let logItems = document.getElementsByClassName('log_item');
-  logItems = [...logItems];
+  let logItems = document.getElementsByClassName('log_item')
+  logItems = [...logItems]
   for (const item of logItems) {
-    item.parentNode.removeChild(item);
+    item.parentNode.removeChild(item)
   }
 }
 
 function init() {
-  console.log('Running capacitor-' + Capacitor.getPlatform());
-  document.getElementById('scan').onclick = scan;
-  document.getElementById('clearLog').onclick = clearLog;
+  console.log('Running capacitor-' + Capacitor.getPlatform())
+  document.getElementById('scan').onclick = scan
+  document.getElementById('clearLog').onclick = clearLog
 
   for (const key in options) {
-    const element = document.getElementById(key);
+    const element = document.getElementById(key)
     if (element) {
       if (element.tagName === 'INPUT' && element.type === 'range') {
-        element.addEventListener('input', updateTextInput);
-        element.nextElementSibling.value = options[key];
-        element.value = options[key];
+        element.addEventListener('input', updateTextInput)
+        element.nextElementSibling.value = options[key]
+        element.value = options[key]
       } else if (element.tagName === 'INPUT' && element.type === 'checkbox') {
-        element.checked = options[key];
+        element.checked = options[key]
       } else {
-        element.value = options[key];
+        element.value = options[key]
       }
     }
   }
 }
 
 function updateTextInput() {
-  document.getElementById(this.id).nextElementSibling.value = this.value;
+  document.getElementById(this.id).nextElementSibling.value = this.value
 }

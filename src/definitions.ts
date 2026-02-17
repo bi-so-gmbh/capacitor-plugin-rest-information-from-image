@@ -1,5 +1,5 @@
 export interface RestInformationPlugin {
-  scan(scanCall: IScanCall): Promise<object>;
+  scan(scanCall: IScanCall): Promise<object>
 }
 
 /**
@@ -7,51 +7,51 @@ export interface RestInformationPlugin {
  */
 export interface ISettings {
   /** when true the device will beep on image capture */
-  beepOnSuccess?: boolean;
+  beepOnSuccess?: boolean
   /** when true the device will vibrate on image capture */
-  vibrateOnSuccess?: boolean;
+  vibrateOnSuccess?: boolean
   /** between '0' and '1', determines the percentage of the screen will be covered */
-  detectorSize?: number;
+  detectorSize?: number
   /** aspect ratio of the detector in format 2:1 */
-  detectorAspectRatio?: string;
+  detectorAspectRatio?: string
   /** when true the detection area will be outlined */
-  drawFocusRect?: boolean;
+  drawFocusRect?: boolean
   /** color of the detection area outline as hex code (supports alpha) */
-  focusRectColor?: string;
+  focusRectColor?: string
   /** corner radius of the detection area */
-  focusRectBorderRadius?: number;
+  focusRectBorderRadius?: number
   /** border thickness of the detection area outline */
-  focusRectBorderThickness?: number;
+  focusRectBorderThickness?: number
   /** when true a line will mark the center of the detection area */
-  drawFocusLine?: boolean;
+  drawFocusLine?: boolean
   /** color of the focus line as hex code (supports alpha) */
-  focusLineColor?: string;
+  focusLineColor?: string
   /** thickness of the focus line */
-  focusLineThickness?: number;
+  focusLineThickness?: number
   /** when true the area outside the detector will be filled */
-  drawFocusBackground?: boolean;
+  drawFocusBackground?: boolean
   /** color to fill the background with as hex code (supports alpha) */
-  focusBackgroundColor?: string;
+  focusBackgroundColor?: string
   /** the color of the loading spinner as hex (supports alpha) */
-  loadingCircleColor?: string;
+  loadingCircleColor?: string
   /** the size of the loading spinner */
-  loadingCircleSize?: number;
+  loadingCircleSize?: number
   /** image width in px, if width and height are not valid, closest valid size will be used */
-  imageWidth?: number;
+  imageWidth?: number
   /** image height in px, if width and height are not valid, closest valid size will be used */
-  imageHeight?: number;
+  imageHeight?: number
   /** image compression, value between '0' and '1', '1' is uncompressed */
-  imageCompression?: number;
+  imageCompression?: number
   /** when true the image will be saved to the device */
-  saveImage?: boolean;
+  saveImage?: boolean
   /** prefix of the image name, will be extended with the current date and time */
-  imageName?: string;
+  imageName?: string
   /**
    * the folder inside the external storage to save the image to on android. needs to be in
    * a folder an app is allowed to work in (eg. Documents/ or Download/).
    * On iOS the folder can't be changed and manually and defaults to 'Documents/<AppName>'
    */
-  androidImageLocation?: string;
+  androidImageLocation?: string
 }
 
 /**
@@ -61,15 +61,15 @@ export interface ISettings {
  */
 export interface IRequest {
   /** the url the image will be posted to */
-  url: string;
+  url: string
   /** the headers to include, can be an empty object */
-  headers: Record<string, string>;
+  headers: Record<string, string>
   /** the body to include, can be an empty object */
-  body: Record<string, any>;
+  body: Record<string, any>
   /** the key under which the base64 data of the image will be sent */
-  base64Key?: string;
+  base64Key?: string
   /** the key under which the image filetype will be sent */
-  imageTypeKey?: string;
+  imageTypeKey?: string
 }
 
 /**
@@ -78,7 +78,7 @@ export interface IRequest {
  */
 export interface IScanCall {
   /** request configuration */
-  request: IRequest;
+  request: IRequest
   /** scanner settings, can be left empty which will use default settings */
-  settings?: ISettings;
+  settings?: ISettings
 }
