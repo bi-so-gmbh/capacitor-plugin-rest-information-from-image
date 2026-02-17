@@ -13,6 +13,7 @@ import android.graphics.RectF;
 import android.view.SurfaceHolder;
 import android.view.SurfaceHolder.Callback;
 import android.view.SurfaceView;
+import androidx.annotation.NonNull;
 import org.json.JSONObject;
 
 public class CameraOverlay extends SurfaceView implements Callback {
@@ -34,7 +35,7 @@ public class CameraOverlay extends SurfaceView implements Callback {
   }
 
   @Override
-  public void surfaceCreated(SurfaceHolder surfaceHolder) {
+  public void surfaceCreated(@NonNull SurfaceHolder surfaceHolder) {
     // intentionally empty
   }
 
@@ -53,7 +54,7 @@ public class CameraOverlay extends SurfaceView implements Callback {
   }
 
   @Override
-  public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+  public void surfaceDestroyed(@NonNull SurfaceHolder surfaceHolder) {
     // intentionally empty
   }
 

@@ -9,6 +9,8 @@ import android.os.Environment;
 import android.text.format.DateFormat;
 import android.util.Log;
 import androidx.annotation.NonNull;
+import androidx.annotation.OptIn;
+import androidx.camera.core.ExperimentalGetImage;
 import androidx.camera.core.ImageCapture.OnImageCapturedCallback;
 import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.ImageProxy;
@@ -25,7 +27,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Date;
 import java.util.Iterator;
-import java.util.Objects;
 import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
 import org.json.JSONException;
@@ -45,6 +46,7 @@ public class ImageCaptureListener extends OnImageCapturedCallback {
     this.scannerSettings = scannerSettings;
   }
 
+  @OptIn(markerClass = ExperimentalGetImage.class)
   @Override
   public void onCaptureSuccess(@NotNull ImageProxy imageProxy) {
     Image image = imageProxy.getImage();
@@ -64,7 +66,7 @@ public class ImageCaptureListener extends OnImageCapturedCallback {
         String fileName = scannerSettings.getImageName() + "_" + timestamp + ".jpg";
         saveImageToDisk(byteArrayOutputStream, folder, fileName);
       } catch (IOException e) {
-        Log.e(LOG_KEY, e.getMessage());
+        Log.e(LOG_KEY, e.getMessage() != null ? e.getMessage() : "IO Exception without message happened");
         throw new RuntimeException(e); //NOSONAR
       }
     }
@@ -130,11 +132,12 @@ public class ImageCaptureListener extends OnImageCapturedCallback {
       }
       httpURLConnection.disconnect();
     } catch (IOException e) {
-      Log.e(LOG_KEY, e.getMessage());
-      if (Objects.requireNonNull(e.getMessage()).startsWith("Failed to connect to")) {
+      String message = e.getMessage() != null ? e.getMessage() : "IO Exception without message happened";
+      Log.e(LOG_KEY, message);
+      if (message.startsWith("Failed to connect to")) {
         result.put(Keys.ERROR, ErrorMessages.CONNECTION_ERROR);
       } else {
-        result.put(Keys.ERROR, e.getMessage());
+        result.put(Keys.ERROR, message);
       }
     } catch (JSONException e) {
       result.put(Keys.ERROR, ErrorMessages.JSON_ERROR);

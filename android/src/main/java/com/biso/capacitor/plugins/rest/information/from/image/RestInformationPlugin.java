@@ -89,7 +89,10 @@ public class RestInformationPlugin extends Plugin {
         call.reject(ErrorMessages.REQUEST_INVALID, buildErrorObject(ErrorMessages.REQUEST_INVALID));
       }
     } catch (MalformedURLException e) {
-      Log.e(LOG_TAG, e.getMessage());
+      Log.e(
+        LOG_TAG,
+        e.getMessage() != null ? e.getMessage() : "Malformed URL Exception without message happened"
+      );
       call.reject(ErrorMessages.INVALID_URL, buildErrorObject(ErrorMessages.INVALID_URL));
     }
     intent.putExtra(Keys.SETTINGS, scannerSettings);
