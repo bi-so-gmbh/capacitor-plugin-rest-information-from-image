@@ -1,5 +1,5 @@
 ext {
-    androidxAppCompatVersion = '1.7.0'
-    androidxCameraVersion = "1.4.1"
+    androidxAppCompatVersion = '1.7.1'
+    androidxCameraVersion = "1.5.3"
     androidxConstraintLayoutVersion = '2.2.1'
 }
