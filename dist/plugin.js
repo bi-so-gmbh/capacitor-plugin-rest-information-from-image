@@ -1,4 +1,4 @@
-var capacitorRestInformationPlugin = (function (exports, core) {
+var BisoGmbhCapacitorRestInformationPlugin = (function (exports, core) {
     'use strict';
 
     const RestInformation = core.registerPlugin('RestInformation', {

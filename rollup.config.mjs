@@ -4,7 +4,7 @@ export default {
     {
       file: 'dist/plugin.js',
       format: 'iife',
-      name: 'capacitorRestInformationPlugin',
+      name: 'BisoGmbhCapacitorRestInformationPlugin',
       globals: {
         '@capacitor/core': 'capacitorExports',
       },
