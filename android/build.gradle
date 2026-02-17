@@ -17,30 +17,30 @@ buildscript {
 apply plugin: 'com.android.library'
 
 android {
-    namespace "com.biso.capacitor.plugins.rest.information.from.image"
+    namespace = "com.biso.capacitor.plugins.rest.information.from.image"
     defaultConfig {
-        compileSdk project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
-        minSdkVersion project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
-        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 36
-        versionCode 8
-        versionName "3.0.0"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        compileSdk = project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
+        minSdk = project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+        targetSdk = project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 36
+        versionCode = 8
+        versionName = "3.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
     lintOptions {
-        abortOnError false
+        abortOnError = false
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_21
-        targetCompatibility JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
-        viewBinding true
+        viewBinding = true
     }
 }
 
