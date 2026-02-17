@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "**/build",
+    "**/dist",
+    "vite.config.ts",
+    "example/*",
+    "!example/src/",
+    "!example/src/**/*",
+    "ios",
+    "android",
+    "**/package.json",
+    "**/package-lock.json",
+    "**/*.md",
+    "**/*.html",
+    "**/**.cjs",
+    "**/**.mjs"
+  ],
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "quoteProps": "as-needed",
+  "jsxSingleQuote": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "bracketSpacing": true,
+  "arrowParens": "avoid"
+}
