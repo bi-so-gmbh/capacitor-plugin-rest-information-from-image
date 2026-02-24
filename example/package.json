@@ -1,6 +1,6 @@
 {
   "name": "rest-information-test-app",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Test app for Rest information plugin",
   "main": "index.js",
   "keywords": [
@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "@biso_gmbh/capacitor-plugin-rest-information-from-image": "file:..",
-    "@capacitor/android": "^7.0.0",
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/ios": "^7.0.0"
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0 < 8",
+    "@capacitor/cli": "^8.0.0 < 9",
     "vite": "^7.3.1"
   },
   "author": "Nadine Seibel",
