@@ -1,6 +1,6 @@
 {
   "name": "@biso_gmbh/capacitor-plugin-rest-information-from-image",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Gets image based information from a REST api that can be configured. The information returned has to be in json format",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -46,19 +46,19 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@capacitor/android": "^7.0.0",
-    "@capacitor/core": "^7.0.0",
-    "@capacitor/docgen": "^0.3.0",
-    "@capacitor/ios": "^7.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/docgen": "^0.3.1",
+    "@capacitor/ios": "^8.0.0",
     "oxfmt": "^0.32.0",
     "oxlint": "^1.47.0",
-    "rimraf": "^6.0.1",
-    "rollup": "^4.30.1",
+    "rimraf": "^6.1.0",
+    "rollup": "^4.53.2",
     "swiftlint": "^2.0.0",
-    "typescript": "5.8.2"
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=7.0.0 < 8"
+    "@capacitor/core": ">=8.0.0 < 9"
   },
   "capacitor": {
     "ios": {

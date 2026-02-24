@@ -2,7 +2,7 @@ var BisoGmbhCapacitorRestInformationPlugin = (function (exports, core) {
     'use strict';
 
     const RestInformation = core.registerPlugin('RestInformation', {
-        web: () => Promise.resolve().then(function () { return web; }).then((m) => new m.RestInformationWeb()),
+        web: () => Promise.resolve().then(function () { return web; }).then(m => new m.RestInformationWeb())
     });
 
     class RestInformationWeb extends core.WebPlugin {
