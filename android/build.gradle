@@ -2,6 +2,7 @@ ext {
     androidxCameraVersion = project.hasProperty('androidxCameraVersion') ? rootProject.ext.androidxCameraVersion : '1.5.3'
     androidxConstraintLayoutVersion = project.hasProperty('androidxConstraintLayoutVersion') ? rootProject.ext.androidxConstraintLayoutVersion : '2.2.1'
     androidxAppCompatVersion = project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.1'
+    gmsPlayServicesBaseVersion = project.hasProperty('gmsPlayServicesBaseVersion') ? rootProject.ext.gmsPlayServicesBaseVersion : '18.10.0'
 }
 
 buildscript {
@@ -59,5 +60,5 @@ dependencies {
     implementation "androidx.camera:camera-core:$androidxCameraVersion"
     implementation "androidx.camera:camera-lifecycle:$androidxCameraVersion"
     implementation "androidx.camera:camera-view:$androidxCameraVersion"
-    implementation "com.google.android.gms:play-services-base:18.10.0"
+    implementation "com.google.android.gms:play-services-base:$gmsPlayServicesBaseVersion"
 }

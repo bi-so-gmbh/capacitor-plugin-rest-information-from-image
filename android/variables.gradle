@@ -2,4 +2,5 @@ ext {
     androidxAppCompatVersion = '1.7.1'
     androidxCameraVersion = "1.5.3"
     androidxConstraintLayoutVersion = '2.2.1'
+    gmsPlayServicesBaseVersion = '18.10.0'
 }
