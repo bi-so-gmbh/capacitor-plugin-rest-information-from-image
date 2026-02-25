@@ -26,34 +26,39 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
             return
         }
         
-        var image = UIImage(data: imageData, scale: 1.0)
-        image = Utils.rotateImage(image: image!, orientation: Utils.imageOrientation(fromDevicePosition: .back))
-        
-        var jpegData: Data?
-        if #available(iOS 14.0, *) {
-            jpegData = toJpeg(cgImage: image!.cgImage!, compressionQuality: Float(scannerSettings.imageCompression))
-        } else {
-            jpegData = image?.jpegData(compressionQuality: scannerSettings.imageCompression) // this loses the rotation somehow, so only good as fallback
-        }
-        
-        if let jpegData {
-            if scannerSettings.saveImage {
-                saveImage(imageData: jpegData)
+        if let image = UIImage(data: imageData, scale: 1.0),
+           let rotatedImage = Utils.rotateImage(image: image, orientation: Utils.imageOrientation(fromDevicePosition: .back)) {
+            var jpegData: Data?
+            if #available(iOS 14.0, *) {
+                // the UIImage returned from Utils.rotateImage always has a cgImage set
+                // swiftlint:disable:next force_unwrapping
+                jpegData = toJpeg(cgImage: rotatedImage.cgImage!, compressionQuality: Float(scannerSettings.imageCompression))
+            } else {
+                // this loses the rotation somehow, so only good as fallback
+                jpegData = rotatedImage.jpegData(compressionQuality: scannerSettings.imageCompression)
             }
-            runningTask = Task {
-                let result = await doPOSTRequest(base64Image: jpegData.base64EncodedString())
-                self.restDataListener.onRestData(result)
+            
+            if let jpegData {
+                if scannerSettings.saveImage {
+                    saveImage(imageData: jpegData)
+                }
+                runningTask = Task {
+                    let result = await doPOSTRequest(base64Image: jpegData.base64EncodedString())
+                    self.restDataListener.onRestData(result)
+                }
             }
-        } else {
-            self.restDataListener.onRestData([Keys.ERROR: ErrorMessages.CAMERA_ERROR])
         }
+            
+        self.restDataListener.onRestData([Keys.ERROR: ErrorMessages.CAMERA_ERROR])
     }
     
     @available(iOS 14.0, *)
     func toJpeg(cgImage: CGImage, compressionQuality: Float) -> Data? {
         let data = NSMutableData()
         let options: NSDictionary = [kCGImageDestinationLossyCompressionQuality as String: compressionQuality]
-        let dest = CGImageDestinationCreateWithData(data as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil)!
+        guard let dest = CGImageDestinationCreateWithData(data as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil) else {
+            return nil
+        }
         CGImageDestinationAddImage(dest, cgImage, options)
         CGImageDestinationFinalize(dest)
         return data as Data
@@ -68,6 +73,8 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
         if #available(iOS 16.0, *) {
             url = URL.documentsDirectory.appendingPathComponent(filename)
         } else {
+            // there is a list, we know it is not empty, so we can safely unwrap the first element of it
+            // swiftlint:disable:next force_unwrapping
             url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent(filename)
         }
         do {

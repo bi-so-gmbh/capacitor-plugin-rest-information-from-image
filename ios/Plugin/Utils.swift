@@ -155,6 +155,7 @@ class Utils {
         return deviceOrientation()
     }
 
+    // swiftlint:disable cyclomatic_complexity function_body_length
     /**
      * Rotates an image into the given orientation
      *
@@ -195,10 +196,20 @@ class Utils {
         default:
             break
         }
+        
+        guard let cgImage = image.cgImage else { return nil }
+        guard let colorSpace = image.cgImage?.colorSpace else { return nil }
 
-        // Now we draw the underlying CGImage into a new context, applying the transform
-        // calculated above.
-        guard let context = CGContext(data: nil, width: Int(image.size.width), height: Int(image.size.height), bitsPerComponent: image.cgImage!.bitsPerComponent, bytesPerRow: 0, space: image.cgImage!.colorSpace!, bitmapInfo: image.cgImage!.bitmapInfo.rawValue) else {
+        // Now we draw the underlying CGImage into a new context, applying the transform calculated above.
+        guard let context = CGContext(
+            data: nil,
+            width: Int(image.size.width),
+            height: Int(image.size.height),
+            bitsPerComponent: cgImage.bitsPerComponent,
+            bytesPerRow: 0,
+            space: colorSpace,
+            bitmapInfo: cgImage.bitmapInfo.rawValue
+        ) else {
             return nil
         }
 
@@ -206,9 +217,9 @@ class Utils {
 
         switch orientation {
         case .left, .leftMirrored, .right, .rightMirrored:
-            context.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: image.size.height, height: image.size.width))
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: image.size.height, height: image.size.width))
         default:
-            context.draw(image.cgImage!, in: CGRect(origin: .zero, size: image.size))
+            context.draw(cgImage, in: CGRect(origin: .zero, size: image.size))
         }
 
         // And now we just create a new UIImage from the drawing context
@@ -218,4 +229,5 @@ class Utils {
 
         return UIImage(cgImage: CGImage)
     }
+    // swiftlint:enable cyclomatic_complexity function_body_length
 }

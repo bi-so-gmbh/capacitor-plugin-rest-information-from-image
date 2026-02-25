@@ -15,10 +15,13 @@ class CameraViewController: UIViewController, RestDataListener {
     private var previewLayer = AVCaptureVideoPreviewLayer()
     private var settings: ScannerSettings
     private var httpRequest: HttpRequest
-    private var cameraOverlay: CameraOverlay!
     private var torchButton: UIButton?
     private var finishedAlready: Bool = false // ensure we only actually finish once
-    private var spinner: UIActivityIndicatorView?
+    // cameraOverlay and spinner are set during the normal plugin start and have to be there after
+    // swiftlint:disable implicitly_unwrapped_optional
+    private var cameraOverlay: CameraOverlay!
+    private var spinner: UIActivityIndicatorView!
+    // swiftlint:enable implicitly_unwrapped_optional
     private let stillImageOutput = AVCapturePhotoOutput()
 
     func onRestData(_ data: [String: Any]) {
@@ -33,10 +36,14 @@ class CameraViewController: UIViewController, RestDataListener {
 
     required init?(coder: NSCoder) {
         self.settings = ScannerSettings()
+        // this init shouldn't be used by the plugin anyway
+        // swiftlint:disable:next force_unwrapping
         self.httpRequest = HttpRequest(request: [:])!
         super.init(coder: coder)
     }
 
+    // super is empty and does not need to be called
+    // swiftlint:disable:next overridden_super_call
     override func viewDidLoad() {
         cameraOverlay = CameraOverlay(settings: settings, parentView: view)
 
@@ -66,11 +73,13 @@ class CameraViewController: UIViewController, RestDataListener {
             usleep(100)
         }
         usleep(150000)
+        super.viewWillAppear(animated)
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         imageCaptureListener?.runningTask?.cancel()
         stopSession()
+        super.viewDidDisappear(animated)
     }
 
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
@@ -134,21 +143,27 @@ class CameraViewController: UIViewController, RestDataListener {
         view.addGestureRecognizer(gesture)
 
         spinner = UIActivityIndicatorView(style: .large)
-        spinner!.translatesAutoresizingMaskIntoConstraints = false
-        spinner!.startAnimating()
-        spinner!.isHidden = true
-        spinner!.color = settings.loadingCircleUIColor
-        view.addSubview(spinner!)
+        spinner.translatesAutoresizingMaskIntoConstraints = false
+        spinner.startAnimating()
+        spinner.isHidden = true
+        spinner.color = settings.loadingCircleUIColor
+        view.addSubview(spinner)
 
-        spinner!.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
-        spinner!.centerYAnchor.constraint(equalTo: view.centerYAnchor).isActive = true
+        spinner.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+        spinner.centerYAnchor.constraint(equalTo: view.centerYAnchor).isActive = true
     }
 
     @objc func onTouch(_ sender: UITapGestureRecognizer) {
-        spinner!.isHidden = false
+        spinner.isHidden = false
         let photoSettings: AVCapturePhotoSettings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
-        imageCaptureListener = ImageCaptureListener(httpRequest: httpRequest, restDataListener: self, captureSession: captureSession, scannerSettings: settings)
-        self.stillImageOutput.capturePhoto(with: photoSettings, delegate: imageCaptureListener!)
+        let captureListener = ImageCaptureListener(
+            httpRequest: httpRequest,
+            restDataListener: self,
+            captureSession: captureSession,
+            scannerSettings: settings
+        )
+        imageCaptureListener = captureListener
+        self.stillImageOutput.capturePhoto(with: photoSettings, delegate: captureListener)
     }
 
     private func createTorchButton() -> UIButton? {
