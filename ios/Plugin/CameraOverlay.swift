@@ -5,7 +5,6 @@ import UIKit
 class CameraOverlay: UIView {
     private(set) var scanArea: CGRect
     private var settings: ScannerSettings
-    private(set) var previewLayer: AVCaptureVideoPreviewLayer!
 
     init(settings: ScannerSettings, parentView: UIView) {
         self.scanArea = Utils.calculateCGRect(
@@ -52,10 +51,6 @@ class CameraOverlay: UIView {
         if let context = UIGraphicsGetCurrentContext() {
             drawScanArea(context: context)
         }
-    }
-
-    func setPreviewLayer(_ previewLayer: AVCaptureVideoPreviewLayer) {
-        self.previewLayer = previewLayer
     }
 
     private func drawScanArea(context: CGContext) {

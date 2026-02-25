@@ -135,7 +135,6 @@ class CameraViewController: UIViewController, RestDataListener {
 
     private func setupUI() {
         view.layer.addSublayer(previewLayer)
-        cameraOverlay.setPreviewLayer(previewLayer)
         view.bringSubviewToFront(cameraOverlay)
 
         torchButton = createTorchButton()
