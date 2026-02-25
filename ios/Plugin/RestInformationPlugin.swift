@@ -77,11 +77,11 @@ public class RestInformationPlugin: CAPPlugin, CameraViewControllerDelegate {
             }
         }
 
-        if result.keys.contains(Keys.STATUS) && result[Keys.STATUS] as! Int == 200 {
             self.call!.resolve(result)
+        if result.keys.contains(Keys.STATUS) && result[Keys.STATUS] as? Int == 200 {
         } else {
             self.call!.reject(
-                result.keys.contains(Keys.ERROR) ? result[Keys.ERROR] as! String: ErrorMessages.UNKNOWN_ERROR,
+                result.keys.contains(Keys.ERROR) ? result[Keys.ERROR] as? String: ErrorMessages.UNKNOWN_ERROR,
                 result.keys.contains(Keys.STATUS) ? result[Keys.STATUS] as? String: nil,
                 nil,
                 result

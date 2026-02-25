@@ -12,10 +12,12 @@ class ScannerSettings: CustomDebugStringConvertible {
         return des + "\n}"
     }
 
+    // swiftlint:disable identifier_name
     // on android lines are much thinner, this evens out the look and feel
     private static let LINE_THICKNESS_ADJUSTMENT = -3
     // same with corner radius, way less pronounced on android
     private static var CORNER_RADIUS_ADJUSTMENT = -5
+    // swiftlint:enable identifier_name
 
     private(set) var aspectRatio: String = "1:1"
     private(set) var aspectRatioF: Float
@@ -43,6 +45,7 @@ class ScannerSettings: CustomDebugStringConvertible {
     private(set) var saveImage: Bool = false
     private(set) var imageName: String = "debug"
 
+    // swiftlint:disable:next cyclomatic_complexity function_body_length
     init(options: [String: Any]?) {
         if let options = options {
             for (key, value) in options {
@@ -148,6 +151,7 @@ class ScannerSettings: CustomDebugStringConvertible {
     }
 }
 
+// swiftlint:disable identifier_name
 private enum Settings {
     static let BARCODE_FORMATS: String = "barcodeFormats"
     static let DETECTOR_ASPECT_RATIO: String = "detectorAspectRatio"
@@ -172,3 +176,4 @@ private enum Settings {
     static let IMAGE_NAME: String = "imageName"
     static let ANDROID_IMAGE_LOCATION: String = "androidImageLocation"
 }
+// swiftlint:enable identifier_name

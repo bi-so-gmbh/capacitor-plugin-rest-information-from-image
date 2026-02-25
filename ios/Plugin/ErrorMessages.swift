@@ -1,3 +1,4 @@
+// swiftlint:disable identifier_name
 struct ErrorMessages {
     static let NO_CAMERA_PERMISSION = "NO_CAMERA_PERMISSION"
     static let NO_CAMERA = "NO_CAMERA"
@@ -10,3 +11,4 @@ struct ErrorMessages {
     static let REQUEST_INVALID = "REQUEST_INVALID"
     static let INVALID_URL = "INVALID_URL"
 }
+// swiftlint:enable identifier_name
