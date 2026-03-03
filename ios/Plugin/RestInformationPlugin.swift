@@ -105,7 +105,7 @@ public class RestInformationPlugin: CAPPlugin, CameraViewControllerDelegate {
         self.bridge!.viewController!.dismiss(animated: false)
         self.call.reject(error, nil, nil, buildErrorObject(message: error))
     }
-    
+
     func buildErrorObject(message: String) -> [String: Any] {
         let dateFormatter = DateFormatter()
         dateFormatter.dateStyle = DateFormatter.Style.medium

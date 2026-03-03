@@ -25,7 +25,7 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
             self.restDataListener.onRestData([Keys.ERROR: ErrorMessages.CAMERA_ERROR])
             return
         }
-        
+
         if let image = UIImage(data: imageData, scale: 1.0),
            let rotatedImage = Utils.rotateImage(image: image, orientation: Utils.imageOrientation(fromDevicePosition: .back)) {
             var jpegData: Data?
@@ -37,7 +37,7 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
                 // this loses the rotation somehow, so only good as fallback
                 jpegData = rotatedImage.jpegData(compressionQuality: scannerSettings.imageCompression)
             }
-            
+
             if let jpegData {
                 if scannerSettings.saveImage {
                     saveImage(imageData: jpegData)
@@ -48,10 +48,10 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
                 }
             }
         }
-            
+
         self.restDataListener.onRestData([Keys.ERROR: ErrorMessages.CAMERA_ERROR])
     }
-    
+
     @available(iOS 14.0, *)
     func toJpeg(cgImage: CGImage, compressionQuality: Float) -> Data? {
         let data = NSMutableData()
@@ -63,7 +63,7 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
         CGImageDestinationFinalize(dest)
         return data as Data
     }
-    
+
     func saveImage(imageData: Data) {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyMMdd'-'HHmmss"

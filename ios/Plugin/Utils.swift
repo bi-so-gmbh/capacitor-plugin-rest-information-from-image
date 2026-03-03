@@ -196,7 +196,7 @@ class Utils {
         default:
             break
         }
-        
+
         guard let cgImage = image.cgImage else { return nil }
         guard let colorSpace = image.cgImage?.colorSpace else { return nil }
 
