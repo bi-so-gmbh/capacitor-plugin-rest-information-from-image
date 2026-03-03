@@ -46,6 +46,7 @@ class ImageCaptureListener: NSObject, AVCapturePhotoCaptureDelegate {
                     let result = await doPOSTRequest(base64Image: jpegData.base64EncodedString())
                     self.restDataListener.onRestData(result)
                 }
+                return
             }
         }
 
