@@ -3,8 +3,22 @@
 Gets image based information from a REST api that can be configured. The information returned has to be in json format, and it only does POST calls. 
 The image will be sent as part of the body as a base64 string, the key is configurable. Also part of the body is the image type, currently hardcoded as jpeg, whose key can also be configured.
 
-> [!IMPORTANT]  
-> Version 2.x.x and upwards are Capacitor 6 versions. For Capacitor 5 use version 1.x.x
+> [!IMPORTANT]
+> * 3.x.x are Capacitor 7 versions
+> * 2.x.x are Capacitor 6 versions
+> * 1.x.x are Capacitor 5 versions
+> * no support for Capacitor versions below 5
+
+## Supported Versions
+
+### iOS
+
+iOS 14.0+
+
+### Android
+
+Android 8.0 Oreo (API level 26)
+
 
 ## Install
 
@@ -12,6 +26,15 @@ The image will be sent as part of the body as a base64 string, the key is config
 npm install capacitor-plugin-rest-information-from-image
 npx cap sync
 ```
+
+## Configure
+
+### iOS
+
+In order to allow the user access to the images saved via the save image function, both 
+"Supports opening documents in place" (LSSupportsOpeningDocumentsInPlace) and 
+"Application supports iTunes file sharing" (UIFileSharingEnabled) need to be set to true in 
+the Info.plist file
 
 ## Publish
 To publish to npm use 
@@ -117,6 +140,8 @@ All settings that can be passed to the plugin.
 
 Construct a type with a set of properties K of type T
 
-<code>{ [P in K]: T; }</code>
+<code>{
+ [P in K]: T;
+ }</code>
 
 </docgen-api>
